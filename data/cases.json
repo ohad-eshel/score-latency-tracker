@@ -1,0 +1,312 @@
+{
+  "lsTicket": {
+    "id": "229416",
+    "url": "https://support.lsports.eu/hc/en-us/requests/229416",
+    "cases": [1, 2, 4]
+  },
+  "lsBarcaTicket": {
+    "id": "229587",
+    "url": "https://support.lsports.eu/hc/en-us/requests/229587",
+    "cases": [6]
+  },
+  "srTicket": {
+    "id": "CSTCS0014861",
+    "cases": [2]
+  },
+  "mitigations": [
+    {
+      "date": "2026-11-29",
+      "competitions": [
+        "Serie A",
+        "Bundesliga",
+        "Ligue 1 (France)",
+        "Eredivisie (Netherlands)",
+        "La Liga"
+      ],
+      "priority": 6,
+      "sources": ["OPTA_RB", "SR PUSH"],
+      "note": "Set priority 6 to OPTA_RB and SR PUSH across major leagues with RB coverage."
+    },
+    {
+      "date": "2026-11-29",
+      "competitions": ["Premier League"],
+      "priority": 6,
+      "sources": ["SR PUSH", "LSPUSH"],
+      "note": "OPTA_RB is not available in Premier League; set priority 6 to SR PUSH and LSPUSH."
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-1",
+      "caseNum": 1,
+      "date": "2026-11-29",
+      "match": "Liverpool vs Everton",
+      "score": "1:0 (min 5)",
+      "gameId365": "4741988",
+      "lsGameId": "20813475",
+      "msgGuid": "70d9e987-334c-4093-afe1-fd1171099b41",
+      "owner": "LS",
+      "provider": "LSpush",
+      "delaySeconds": 10,
+      "status": "open",
+      "loggedBy": "Ohad",
+      "ticketUrl": "https://support.lsports.eu/hc/en-us/requests/229416",
+      "ticketLabel": "LS #229416",
+      "oneLiner": "LS lines moved ~10s before LS score push on same MsgGuid.",
+      "forwardTo": "LSports #229416",
+      "summary": "Lines moved ~10s before the score push on the same MsgGuid. Markets priced the goal at 12:05:38 while score arrived at 12:05:48.",
+      "timeline": [
+        {
+          "step": "LS lines update",
+          "time": "12:05:38",
+          "detail": "Rates moved 9 -> 5.5 -> 1.3 (MsgGuid 70d9e987...)"
+        },
+        {
+          "step": "LS score push (1-0) received & applied",
+          "time": "12:05:48",
+          "detail": "Same MsgGuid; Soft ref: Sofa phone ~12s earlier"
+        }
+      ],
+      "actionNote": "Tracked on LSports ticket #229416 (Case 1). Ask LS why score lagged lines on GameID 20813475."
+    },
+    {
+      "id": "case-2",
+      "caseNum": 2,
+      "date": "2026-11-29",
+      "match": "Liverpool vs Everton",
+      "score": "1:1 (min 25)",
+      "gameId365": "4741988",
+      "lsGameId": "20813475",
+      "srRef": "3016771540",
+      "msgGuid": "851d1edb-e56a-4bf7-998a-078779eacde2",
+      "owner": "LS_SR",
+      "provider": "Both",
+      "delaySeconds": 8,
+      "status": "waiting",
+      "loggedBy": "Ran / Ohad",
+      "ticketUrl": "https://support.lsports.eu/hc/en-us/requests/229416",
+      "ticketLabel": "LS #229416",
+      "srTicketId": "CSTCS0014861",
+      "oneLiner": "LS & SR both ~4-8s late; SR event.time precedes update fields by 7-8s.",
+      "forwardTo": "LSports #229416 (LS facts) + SR CSTCS0014861",
+      "summary": "LS and SR arrived together (~12:25:30-31), no internal merge race. SR payload shows ~7-8s between event.time (12:25:22) and update fields (12:25:29/30); LS observed ~4-5s late.",
+      "timeline": [
+        {
+          "step": "SR event.time",
+          "time": "12:25:22 UTC",
+          "detail": "Event ID 3016771540 — suspected pitch occurrence"
+        },
+        {
+          "step": "SR event.updated_time",
+          "time": "12:25:29 UTC",
+          "detail": "Suspected scout log / confirmation"
+        },
+        {
+          "step": "SR match_situation.updated_at",
+          "time": "12:25:30 UTC",
+          "detail": "Received & applied alongside LS"
+        },
+        {
+          "step": "LS score push received & applied",
+          "time": "12:25:31",
+          "detail": "MsgGuid 851d1edb-e56a-4bf7-998a-078779eacde2"
+        }
+      ],
+      "actionNote": "Tracked on LSports #229416 (without mentioning SR) + SportRadar ticket CSTCS0014861 (Ran's field-meaning inquiry; if event.time is actionable, potential ~7-8s gain)."
+    },
+    {
+      "id": "case-3",
+      "caseNum": 3,
+      "date": "2026-11-29",
+      "match": "Udinese vs Fiorentina",
+      "score": "2:0 logged (FT 1:0)",
+      "gameId365": "4732612",
+      "lsGameId": "20823183",
+      "msgGuid": "e7f6dde4-da8b-4968-9912-5345dd49d6a1",
+      "owner": "US",
+      "provider": "LSpush",
+      "delaySeconds": 10,
+      "status": "internal",
+      "loggedBy": "Ohad",
+      "oneLiner": "~10s internal lag between LS message timestamp and our receive/apply.",
+      "forwardTo": "Internal RCA only (do NOT send to LS)",
+      "summary": "LSports message timestamp was 13:04:16.726, our side received/applied at 13:04:26 (~9.3s gap). LS already had the message.",
+      "timeline": [
+        {
+          "step": "LSports message timestamp",
+          "time": "13:04:16.726",
+          "detail": "MsgGuid e7f6dde4-da8b-4968-9912-5345dd49d6a1"
+        },
+        {
+          "step": "Our side received / applied",
+          "time": "13:04:26",
+          "detail": "~10s delay in our ingestion / queue / apply path"
+        }
+      ],
+      "actionNote": "Internal investigation: measure push arrival -> queue -> parser -> score apply latency."
+    },
+    {
+      "id": "case-4",
+      "caseNum": 4,
+      "date": "2026-11-29",
+      "match": "Fulham vs Bournemouth",
+      "score": "2:1 (min 61, FT 1:2)",
+      "gameId365": "4741987",
+      "lsGameId": "20813470",
+      "msgGuid": "15dd23fb-6829-48ef-8f84-5858a2998a3f",
+      "owner": "LS",
+      "provider": "LSpush",
+      "delaySeconds": 9,
+      "status": "open",
+      "loggedBy": "Ohad",
+      "ticketUrl": "https://support.lsports.eu/hc/en-us/requests/229416",
+      "ticketLabel": "LS #229416",
+      "oneLiner": "LSpush arrived ~9s after goal was already received from other sources.",
+      "forwardTo": "LSports #229416",
+      "summary": "Goal received from other sources at 15:28:03 while LSpush arrived at 15:28:12 (~9s slower than competitors / other sources).",
+      "timeline": [
+        {
+          "step": "Received from other sources",
+          "time": "15:28:03",
+          "detail": "Competitor / external reference"
+        },
+        {
+          "step": "LSpush arrived",
+          "time": "15:28:12",
+          "detail": "MsgGuid 15dd23fb-6829-48ef-8f84-5858a2998a3f · GameID 20813470"
+        }
+      ],
+      "actionNote": "Tracked on LSports ticket #229416 (Case 3 in LS email)."
+    },
+    {
+      "id": "case-5",
+      "caseNum": 5,
+      "date": "2026-11-29",
+      "match": "Crystal Palace vs Hull City",
+      "score": "2:3 (min 90+ / 94)",
+      "gameId365": "4741989",
+      "lsGameId": "—",
+      "srRef": "2090048402",
+      "owner": "US",
+      "provider": "LSportScanner",
+      "delaySeconds": 7,
+      "status": "internal",
+      "loggedBy": "Ohad",
+      "oneLiner": "LS held for 2nd scanner on CurrResult + 5s internal handling lag on SRpush.",
+      "forwardTo": "Internal RCA only",
+      "summary": "LSportScanner sent 2-3 at 15:59:17 (min 94) but CurrResult waited for a 2nd scanner. SportRadar_Push arrived 15:59:19 (min 90) and took 5s on our side to handle (15:59:24, red clock). Total 7s from first feed to applied score.",
+      "timeline": [
+        {
+          "step": "LSportScanner.PushService.Games (#495)",
+          "time": "15:59:17",
+          "detail": "Score 2-3 (min 94) held — waiting for 2nd scanner on CurrResult"
+        },
+        {
+          "step": "SportRadar_Push (#494) arrived",
+          "time": "15:59:19",
+          "detail": "External ID 2090048402 · Score 2-3 (min 90)"
+        },
+        {
+          "step": "SportRadar_Push handled",
+          "time": "15:59:24",
+          "detail": "Red clock alert — 5s internal handling latency"
+        }
+      ],
+      "actionNote": "Internal: (1) review dual-scanner confirmation rule on CurrResult; (2) RCA 5s handling delay on SportRadar_Push."
+    },
+    {
+      "id": "case-6",
+      "caseNum": 6,
+      "date": "2026-11-29",
+      "match": "Deportivo A Coruña vs FC Barcelona",
+      "score": "All goals (FT 1:5)",
+      "gameId365": "4750779",
+      "lsGameId": "20827475",
+      "msgGuid": "07e02e84-8a25-423b-a45d-1aadef6920fe",
+      "owner": "LS",
+      "provider": "LSportScanner",
+      "delaySeconds": 14,
+      "status": "open",
+      "loggedBy": "Ohad",
+      "ticketUrl": "https://support.lsports.eu/hc/en-us/requests/229587",
+      "ticketLabel": "LS #229587",
+      "cmsUrl": "https://platform.lsports.eu/trade360/logs/inplay?sportId=6046&search=20827475&curtainPropertyId=20827475&curtain-messageTypeText=2&curtain-sportId=6046",
+      "oneLiner": "LS delayed on every goal in match (6s-25s slower than other feed across all 8 score updates).",
+      "forwardTo": "LSports #229587",
+      "summary": "Across all score updates in Deportivo vs Barcelona (1-5), LSports arrived behind OPTA_RB on every single goal and VAR correction — ranging from +6s up to +25s (~14s average across the 8 score sequences). Trade360 InPlay logs verified (logs issue resolved).",
+      "timeline": [
+        {
+          "step": "Seq 2 — Goal 0-1",
+          "time": "15:18:07 -> 15:18:18",
+          "detail": "OPTA_RB 15:18:07 · LS 15:18:11 / 15:18:18 (+11s)"
+        },
+        {
+          "step": "Seq 3 — Goal 1-1",
+          "time": "15:25:24 -> 15:25:30",
+          "detail": "OPTA_RB 15:25:24 · LS 15:25:30 (+6s)"
+        },
+        {
+          "step": "Seq 4 — Goal 1-2",
+          "time": "15:36:35 -> 15:36:47",
+          "detail": "OPTA_RB 15:36:35 · LS 15:36:39 / 15:36:47 (+12s)"
+        },
+        {
+          "step": "Seq 5 — Goal 1-3",
+          "time": "16:27:26 -> 16:27:38",
+          "detail": "OPTA_RB 16:27:26 · LS 16:27:28 / 16:27:38 (+12s)"
+        },
+        {
+          "step": "Seq 6 — Goal 1-4 (initial)",
+          "time": "16:35:25 -> 16:35:50",
+          "detail": "OPTA_RB 16:35:25 · LS 16:35:50 (+24-25s)"
+        },
+        {
+          "step": "Seq 7 — Correction to 1-3",
+          "time": "16:35:52 -> 16:35:59",
+          "detail": "OPTA_RB 16:35:52 · LS 16:35:59 (+6-7s)"
+        },
+        {
+          "step": "Seq 8 — Goal 1-4",
+          "time": "17:00:17 -> 17:00:42",
+          "detail": "OPTA_RB 17:00:17 · LS 17:00:42 (+24-25s)"
+        },
+        {
+          "step": "Seq 9 — Goal 1-5",
+          "time": "17:08:23 -> 17:08:40",
+          "detail": "OPTA_RB 17:08:23 · LS 17:08:40 (+17s) · MsgGuid 07e02e84..."
+        }
+      ],
+      "actionNote": "Tracked on LSports ticket #229587 (full goal-by-goal breakdown + Trade360 InPlay logs link; OPTA_RB referred to as 'another provider')."
+    },
+    {
+      "id": "case-7",
+      "caseNum": 7,
+      "date": "2026-11-29",
+      "match": "Arsenal vs Manchester City",
+      "score": "1:1 (min 40)",
+      "gameId365": "4741992",
+      "lsGameId": "—",
+      "owner": "TBD",
+      "provider": "SRpush",
+      "status": "pending",
+      "loggedBy": "Ohad",
+      "cmsUrl": "https://new-cms.365scores.com/entities/games/4741992?tab=full-report&repScore=%5B%221-1%22%5D&repSize=500",
+      "oneLiner": "1-1 equalizer arrived very late from SRPUSH — need to investigate SR payload vs our receive.",
+      "forwardTo": "Investigate SRPUSH timestamps -> SR ticket CSTCS0014861 or Internal",
+      "summary": "Arsenal 1-1 equalizer (min 40) against Man City arrived very late from SRPUSH — even after Premier League had SR PUSH + LSPUSH raised to Priority 6. Need to inspect the CMS Full Report and SR payload timestamps (event.time vs updated_time vs our arrival/handle) to see whether SportRadar sent it late or our side delayed it.",
+      "timeline": [
+        {
+          "step": "Goal on pitch (1-1 Arsenal, min 40)",
+          "time": "2026-11-29",
+          "detail": "CMS Full Report filtered to repScore=[\"1-1\"]"
+        },
+        {
+          "step": "SRPUSH arrival / handling",
+          "time": "TBD (pull from CMS)",
+          "detail": "Check SR event.time, updated_time, match_situation.updated_at, and our handling clock"
+        }
+      ],
+      "actionNote": "Pull exact SRPUSH + LSPUSH timestamps from CMS Full Report (4741992). If SR sent late, attach to SportRadar ticket CSTCS0014861 (or open new SR ticket); if handling lagged on our side, move to Our side."
+    }
+  ]
+}

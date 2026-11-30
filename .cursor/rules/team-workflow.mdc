@@ -1,0 +1,26 @@
+---
+description: Rules and workflow for logging, investigating, and syncing score update latency cases across the team
+alwaysApply: true
+---
+
+# Score Latency Tracker — Team Workflow Rules
+
+When a team member opens this project in Cursor or asks to add / update / sync score latency cases:
+
+1. **Source of truth:** `data/cases.json` holds all cases, active tickets, and mitigations. Detailed Markdown write-ups live in `docs/evidence-package.md` and `README.md`.
+2. **Syncing the interactive Canvas:** Cursor renders canvases from `~/.cursor/projects/<workspace-slug>/canvases/score-latency-tracker.canvas.tsx`. Whenever:
+   - A teammate pulls updates (`git pull`) or clones the project for the first time, OR
+   - A case is added/edited (either in `data/cases.json` via Agent chat OR via the **"Log new case"** button inside the Canvas UI),
+   run:
+   ```bash
+   node sync-canvas.mjs
+   ```
+   This script automatically merges any UI-added cases from `.canvas.data.json` into `data/cases.json`, updates `canvas/score-latency-tracker.canvas.tsx`, and writes the live Canvas into this machine's `~/.cursor/projects/.../canvases/` folder.
+3. **Strict provider confidentiality rule:**
+   - Outbound `LSports` ticket copy must **NEVER** mention `SportRadar` (`SR`) or `OPTA` (`OPTA_RB`). Always refer to them as `"other sources"` or `"another provider"`.
+   - Internal lag cases (`owner: "US"`, e.g. scanner confirmation rules on `CurrResult` or our handling lag) must **NEVER** be sent to external providers.
+4. **Adding a new case via Chat:**
+   - Assign the next sequential `caseNum` (`8`, `9`, ...).
+   - Set `loggedBy` to the investigator's name.
+   - Classify `owner` into `"LS"`, `"LS_SR"`, `"US"` (Our side), or `"TBD"`.
+   - Update `data/cases.json`, `README.md`, and `docs/evidence-package.md`, then run `node sync-canvas.mjs`.
